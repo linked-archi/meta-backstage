@@ -1,0 +1,54 @@
+{
+  "id": "meta-backstage",
+  "requires": [
+    "meta-core"
+  ],
+  "assets": [
+    {
+      "file": "backstage-deliverable-templates.ttl",
+      "namespace": "https://meta.linked.archi/backstage/deliverable-templates#"
+    },
+    {
+      "file": "backstage-metamodel.ttl",
+      "namespace": "https://meta.linked.archi/backstage/metamodel#"
+    },
+    {
+      "file": "backstage-notation.ttl",
+      "namespace": "https://meta.linked.archi/backstage/notation#"
+    },
+    {
+      "file": "backstage-onto.ttl",
+      "namespace": "https://meta.linked.archi/backstage/onto#"
+    },
+    {
+      "file": "backstage-presentation-contexts.ttl",
+      "namespace": "https://meta.linked.archi/backstage/presentation-contexts#"
+    },
+    {
+      "file": "backstage-reference-data.ttl",
+      "namespace": "https://meta.linked.archi/backstage/reference-data#"
+    },
+    {
+      "file": "backstage-shapes.ttl",
+      "namespace": "https://meta.linked.archi/backstage/shapes#"
+    },
+    {
+      "file": "backstage-tax.ttl",
+      "namespace": "https://meta.linked.archi/backstage/tax#"
+    },
+    {
+      "file": "backstage-viewpoints.ttl",
+      "namespace": "https://meta.linked.archi/backstage/viewpoints#"
+    }
+  ],
+  "staticAssets": [
+    {
+      "directory": "icons/glyphs",
+      "mount": "/backstage/icons/glyphs/"
+    }
+  ],
+  "files": [
+    "templates/service-catalog-document.md.hbs",
+    "templates/system-architecture-document.md.hbs"
+  ]
+}

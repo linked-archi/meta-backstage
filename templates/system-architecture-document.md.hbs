@@ -1,0 +1,63 @@
+---
+title: "System Architecture Document"
+date: "{{meta.date}}"
+author: "{{meta.author}}"
+status: "{{meta.status}}"
+version: "{{meta.version}}"
+---
+
+# System Architecture Document
+
+{{#if meta.description}}
+> {{meta.description}}
+{{/if}}
+
+| Property | Value |
+|----------|-------|
+| Date | {{meta.date}} |
+| Author | {{meta.author}} |
+| Status | {{meta.status}} |
+| Version | {{meta.version}} |
+| Metamodel | Backstage Catalog |
+
+---
+
+## 1. Domain Overview
+
+Domains and their constituent systems and components.
+
+### Domain Hierarchy
+
+{{#each domainOverview}}
+| Domain | System | Component | Description |
+|--------|--------|-----------|-------------|
+| {{this.domainLabel}} | {{this.systemLabel}} | {{this.componentLabel}} | {{this.description}} |
+{{/each}}
+
+---
+
+## 2. System Dependencies
+
+System-level dependencies including APIs and resources.
+
+### Dependency Map
+
+| System | Depends On | Dependency Type |
+|--------|------------|-----------------|
+{{#each systemDependencies}}
+| {{this.systemLabel}} | {{this.dependsOnLabel}} | {{this.dependencyType}} |
+{{/each}}
+
+---
+
+## 3. API Landscape
+
+API provision and consumption across the system boundary.
+
+### APIs
+
+| API | Description | Provider | Consumer |
+|-----|-------------|----------|----------|
+{{#each apiLandscape}}
+| {{this.apiLabel}} | {{this.description}} | {{this.providerLabel}} | {{this.consumerLabel}} |
+{{/each}}

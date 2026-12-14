@@ -1,0 +1,63 @@
+---
+title: "Service Catalog Document"
+date: "{{meta.date}}"
+author: "{{meta.author}}"
+status: "{{meta.status}}"
+version: "{{meta.version}}"
+---
+
+# Service Catalog Document
+
+{{#if meta.description}}
+> {{meta.description}}
+{{/if}}
+
+| Property | Value |
+|----------|-------|
+| Date | {{meta.date}} |
+| Author | {{meta.author}} |
+| Status | {{meta.status}} |
+| Version | {{meta.version}} |
+| Metamodel | Backstage Catalog |
+
+---
+
+## 1. Service Catalog
+
+Inventory of all registered components, systems, and APIs.
+
+### All Entities
+
+| Entity | Type | Domain | System | Description |
+|--------|------|--------|--------|-------------|
+{{#each serviceCatalog}}
+| {{this.label}} | {{this.type}} | {{this.domain}} | {{this.system}} | {{this.description}} |
+{{/each}}
+
+---
+
+## 2. Ownership Matrix
+
+Which groups own which components and systems.
+
+### Ownership
+
+| Owner | Entity | Type |
+|-------|--------|------|
+{{#each ownershipMatrix}}
+| {{this.ownerLabel}} | {{this.elementLabel}} | {{this.type}} |
+{{/each}}
+
+---
+
+## 3. API Dependencies
+
+API provision and consumption relationships across components.
+
+### API Dependency Map
+
+| API | Provider | Consumer |
+|-----|----------|----------|
+{{#each apiDependencies}}
+| {{this.apiLabel}} | {{this.providerLabel}} | {{this.consumerLabel}} |
+{{/each}}
