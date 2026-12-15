@@ -10,15 +10,33 @@
     },
     {
       "file": "backstage-metamodel.ttl",
-      "namespace": "https://meta.linked.archi/backstage/metamodel#"
+      "namespace": "https://meta.linked.archi/backstage/metamodel#",
+      "previousVersions": [
+        {
+          "version": "0.1.0",
+          "file": "versions/0.1.0/backstage-metamodel.ttl"
+        }
+      ]
     },
     {
       "file": "backstage-notation.ttl",
-      "namespace": "https://meta.linked.archi/backstage/notation#"
+      "namespace": "https://meta.linked.archi/backstage/notation#",
+      "previousVersions": [
+        {
+          "version": "0.1.0",
+          "file": "versions/0.1.0/backstage-notation.ttl"
+        }
+      ]
     },
     {
       "file": "backstage-onto.ttl",
-      "namespace": "https://meta.linked.archi/backstage/onto#"
+      "namespace": "https://meta.linked.archi/backstage/onto#",
+      "previousVersions": [
+        {
+          "version": "0.5.0",
+          "file": "versions/0.5.0/backstage-onto.ttl"
+        }
+      ]
     },
     {
       "file": "backstage-presentation-contexts.ttl",
@@ -30,7 +48,13 @@
     },
     {
       "file": "backstage-shapes.ttl",
-      "namespace": "https://meta.linked.archi/backstage/shapes#"
+      "namespace": "https://meta.linked.archi/backstage/shapes#",
+      "previousVersions": [
+        {
+          "version": "0.1.0",
+          "file": "versions/0.1.0/backstage-shapes.ttl"
+        }
+      ]
     },
     {
       "file": "backstage-tax.ttl",
