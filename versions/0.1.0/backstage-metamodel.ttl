@@ -1,0 +1,148 @@
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix cc:      <http://creativecommons.org/ns#> .
+@prefix vann:    <http://purl.org/vocab/vann/> .
+
+@prefix arch:    <https://meta.linked.archi/core#> .
+@prefix bstax:   <https://meta.linked.archi/backstage/tax#> .
+@prefix bsvp:    <https://meta.linked.archi/backstage/viewpoints#> .
+@prefix bsdt:    <https://meta.linked.archi/backstage/deliverable-templates#> .
+@prefix bsrd:    <https://meta.linked.archi/backstage/reference-data#> .
+@prefix bspc:    <https://meta.linked.archi/backstage/presentation-contexts#> .
+@prefix archvp:  <https://meta.linked.archi/core-viewpoints#> .
+@prefix :        <https://meta.linked.archi/backstage/metamodel#> .
+
+#################################################################
+# Ontology Declaration
+#################################################################
+
+<https://meta.linked.archi/backstage/metamodel#>
+    a                             owl:Ontology ;
+    owl:imports                   <https://meta.linked.archi/core#> ;
+    cc:license                    "http://creativecommons.org/licenses/by/4.0/" ;
+    vann:preferredNamespaceUri    "https://meta.linked.archi/backstage/metamodel#" ;
+    vann:preferredNamespacePrefix "bsmm" ;
+    dcterms:creator               "Kalin Maldzhanski"^^xsd:string ;
+    dcterms:title                      "Linked.Archi Backstage Metamodel Definition"@en ;
+    dcterms:description                '''Metamodel manifest for the Backstage Software Catalog. Ties together
+the Backstage element/relationship ontology, SHACL shapes, SKOS taxonomy,
+viewpoints, deliverable templates, reference data, and presentation contexts
+into a single discoverable resource.
+
+Note on reference data: since the value vocabularies moved into the ontology as named individuals,
+backstage-reference-data carries correspondences to other vocabularies rather than values of its
+own. It stays in the manifest under arch:referenceData because that is still what it is — reference
+data for the metamodel — but a consumer looking for the lifecycle or type value sets should follow
+arch:modelConcepts, not this property.'''@en ;
+    dcterms:created               "2026-04-16"^^xsd:date ;
+    dcterms:modified              "2026-04-16"^^xsd:date ;
+    dcterms:publisher                  "Linked.Archi"@en, <https://linked.archi> ;
+    owl:versionIRI                <https://meta.linked.archi/backstage/metamodel/0.1.0#> ;
+    owl:versionInfo               "0.1.0"@en ;
+    dcterms:source        <https://backstage.io/docs/features/software-catalog/> ,
+                          <https://backstage.io/docs/features/software-catalog/system-model> ,
+                          <https://backstage.io/docs/features/software-catalog/descriptor-format> ;
+    prov:wasDerivedFrom   <https://backstage.io/docs/features/software-catalog/> ;
+    prov:hadPrimarySource <https://backstage.io/docs/features/software-catalog/system-model> ;
+.
+
+
+#################################################################
+# Backstage Framework Individual
+#################################################################
+
+:BackstageFramework
+    a               arch:Framework ;
+    skos:prefLabel  "Backstage Software Catalog"@en ;
+    skos:definition '''Backstage is an open framework for building developer portals. Its
+Software Catalog provides a centralized registry of the software components, APIs, resources,
+systems, domains, users and groups within an organization.'''@en ;
+    skos:scopeNote  '''Created and open-sourced by Spotify and donated to the Cloud Native Computing
+Foundation, where it is an incubating project; the documentation is published by the Backstage
+Project Authors. dcterms:creator records the origin, dcterms:publisher the body that maintains it
+now — the two were the same organisation when this file was written and are not any longer.'''@en ;
+    dcterms:creator      "Spotify" ;
+    dcterms:publisher    "Backstage Project Authors" ;
+    rdfs:seeAlso    <https://backstage.io/>,
+                    <https://backstage.io/docs/features/software-catalog/>,
+                    <https://backstage.io/docs/features/software-catalog/descriptor-format> ;
+.
+
+
+#################################################################
+# Backstage Metamodel Instance
+#################################################################
+
+:BackstageCatalog
+    a                             arch:Metamodel ;
+    skos:prefLabel                "Backstage Catalog Metamodel"@en ;
+    dcterms:description               '''The complete Backstage Software Catalog metamodel definition,
+aggregating the element/relationship ontology, SHACL shapes, SKOS taxonomy,
+viewpoints, deliverable templates, reference data, and presentation contexts.'''@en ;
+
+    ## Foundation
+    arch:basedOnFramework         :BackstageFramework ;
+
+    ## Model concepts — elements, relationships
+    ## File: backstage-onto.ttl
+    arch:modelConcepts            <https://meta.linked.archi/backstage/onto#> ;
+
+    ## Viewpoints
+    ## File: backstage-viewpoints.ttl
+    arch:architectureViewpoints   <https://meta.linked.archi/backstage/viewpoints#> ;
+
+    ## Formal rules — SHACL shapes
+    ## File: backstage-shapes.ttl
+    arch:formalRules              <https://meta.linked.archi/backstage/shapes#> ;
+
+    ## Concept classification — SKOS taxonomy
+    ## File: backstage-tax.ttl
+    arch:conceptClassification    <https://meta.linked.archi/backstage/tax#> ;
+
+    ## Visual notation set — default element/relationship appearance
+    ## File: backstage-notation.ttl
+    arch:notationSet              <https://meta.linked.archi/backstage/notation#BackstageStandardNotation> ;
+
+    ## Viewpoint library
+    ## File: backstage-viewpoints.ttl
+    arch:viewpointLibrary         bsvp:ViewpointCatalog ;
+
+    ## Deliverable templates
+    ## File: backstage-deliverable-templates.ttl
+    arch:hasDeliverableTemplate   bsdt:ServiceCatalogDocument,
+                                  bsdt:SystemArchitectureDocument,
+                                  bsdt:OrganizationStructureDocument ;
+
+    ## Reference data
+    ## File: backstage-reference-data.ttl
+    arch:referenceData            bsrd:BackstageReferenceData ;
+
+    ## Presentation contexts
+    ## File: backstage-presentation-contexts.ttl
+    arch:presentationContextScheme bspc:BackstagePresentationContexts ;
+
+    ## Deliberately absent, so that their absence reads as a decision rather than an oversight:
+    ##   arch:derivationRules  — Backstage generates its relations in the catalog itself; there is
+    ##                           nothing for a derivation rule to infer that the source has not
+    ##                           already materialised.
+    ##   arch:referenceModels  — Backstage publishes no reference architectures or patterns.
+    ## Add either only if the corresponding file is created.
+
+    ## Stakeholders (referencing core viewpoint individuals)
+    arch:metamodelIdentifiesStakeholder
+        archvp:SoftwareDeveloper,
+        archvp:SolutionArchitect,
+        archvp:OperationsManager,
+        archvp:ProductManager ;
+
+    ## Concerns (referencing core viewpoint individuals)
+    arch:metamodelIdentifiesConsideration
+        archvp:StructureConcern,
+        archvp:DependencyConcern,
+        archvp:GovernanceConcern,
+        archvp:IntegrationConcern ;
+.
