@@ -383,6 +383,9 @@ SELECT ?component ?componentLabel ?parent ?parentLabel ?system ?systemLabel WHER
 # landscape, and none of that half reached a deliverable: group
 # hierarchy and user membership appeared nowhere, and a team
 # surfaced only as a name in an ownership column.
+#
+# It has no Handlebars template yet, so it names no
+# arch:templateResource; add one with the file under templates/.
 #################################################################
 
 :OrganizationStructureDocument
@@ -391,7 +394,6 @@ SELECT ?component ?componentLabel ?parent ?parentLabel ?system ?systemLabel WHER
     skos:definition         '''The organizational half of the Backstage catalog: the group hierarchy,
 who belongs to each group, and what each group is accountable for. Suitable for ownership reviews and
 onboarding.'''@en ;
-    arch:templateResource   "templates/organization-structure-document.md.hbs"^^xsd:anyURI ;
     arch:templateRequiresViewpoint
         bsvp:OrganizationStructure, bsvp:OwnershipMatrix ;
     arch:templateHasSection :OSD-S1, :OSD-S2, :OSD-S3 ;
