@@ -28,9 +28,9 @@ Domains and their constituent systems and components.
 
 ### Domain Hierarchy
 
-{{#each domainOverview}}
 | Domain | System | Component | Description |
 |--------|--------|-----------|-------------|
+{{#each domainOverview}}
 | {{this.domainLabel}} | {{this.systemLabel}} | {{this.componentLabel}} | {{this.description}} |
 {{/each}}
 
@@ -61,3 +61,17 @@ API provision and consumption across the system boundary.
 {{#each apiLandscape}}
 | {{this.apiLabel}} | {{this.description}} | {{this.providerLabel}} | {{this.consumerLabel}} |
 {{/each}}
+
+---
+
+## 4. Component Composition
+
+{{#if componentComposition}}
+| Component | Parent | System |
+|---|---|---|
+{{#each componentComposition}}
+| {{this.componentLabel}} | {{this.parentLabel}} | {{this.systemLabel}} |
+{{/each}}
+{{else}}
+No matching rows.
+{{/if}}

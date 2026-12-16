@@ -61,3 +61,17 @@ API provision and consumption relationships across components.
 {{#each apiDependencies}}
 | {{this.apiLabel}} | {{this.providerLabel}} | {{this.consumerLabel}} |
 {{/each}}
+
+---
+
+## 4. Lifecycle Portfolio
+
+{{#if lifecyclePortfolio}}
+| Entity | Kind | Lifecycle | Owner |
+|---|---|---|---|
+{{#each lifecyclePortfolio}}
+| {{this.label}} | {{this.kind}} | {{this.lifecycle}} | {{this.ownerLabel}} |
+{{/each}}
+{{else}}
+No matching rows.
+{{/if}}
