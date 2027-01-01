@@ -1878,7 +1878,7 @@ requires a target to be non-empty.'''@en ;
 too, so :ComponentTypePropertyShape below carries it. Keeping it here would have reported every typed
 template as an error.'''@en ;
     dcterms:source      <https://backstage.io/docs/features/software-catalog/descriptor-format#kind-component> ;
-    sh:targetSubjectsOf bs:subcomponentOf , bs:sourceLocation ;
+    sh:targetSubjectsOf bs:subcomponentOf ;
     sh:class            bs:Component ;
     sh:message          "spec.subcomponentOf and backstage.io/source-location are declared on a Component."@en ;
 .
